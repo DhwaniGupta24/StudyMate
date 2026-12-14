@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyMate</title>
+<style>
+:root{--bg:#fbf8ff;--card:#fff;--ink:#3a3550;--mute:#8a84a3;--line:#ece6f7;--accent:#b79df0;--accent2:#ffc8dd;--mint:#b5ead7;--sky:#bde0fe;--peach:#ffe5b4;--chipink:#3a3550;--shadow:0 6px 24px rgba(150,120,210,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a2b;--card:#282439;--ink:#efeafc;--mute:#a49dc0;--line:#3a3552;--accent:#9d86e0;--shadow:0 6px 24px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a2b;--card:#282439;--ink:#efeafc;--mute:#a49dc0;--line:#3a3552;--accent:#9d86e0;--shadow:0 6px 24px rgba(0,0,0,.3);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.logo{font-size:1.5rem;font-weight:800}.logo span{color:var(--accent)}
+.hello{color:var(--mute);cursor:pointer}.hello b{color:var(--ink)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-bottom:16px}
+nav button{flex:1;white-space:nowrap;background:none;border:0;color:var(--mute);font:inherit;font-weight:700;padding:10px 14px;border-radius:13px;cursor:pointer}
+nav button.on{background:var(--accent);color:#fff}
+h2{margin:0 0 10px;font-size:1.15rem}h3{margin:0 0 8px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid .card{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.stat{border-radius:18px;padding:14px;color:var(--chipink)}
+.stat b{display:block;font-size:1.6rem}.stat small{opacity:.8}
+button.pri,#ms{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+button.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:1rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.sp{flex:1}
+.item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item.done .grow{opacity:.5;text-decoration:line-through}
+.grow{flex:1;min-width:0}.grow small{display:block;color:var(--mute)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;color:var(--chipink);white-space:nowrap}
+.empty{color:var(--mute);text-align:center;padding:18px 8px}
+.pbar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;border-radius:9px}
+.seg{display:inline-flex;background:var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:6px 14px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .h{text-align:center;color:var(--mute);font-size:.8rem;font-weight:700}
+.cell{min-height:62px;border-radius:12px;padding:5px;background:var(--bg);border:2px solid transparent;cursor:pointer;font-size:.8rem;overflow:hidden}
+.cell.sel{border-color:var(--accent)}.cell.td{background:var(--accent2);color:var(--chipink)}.cell.o{opacity:.35}
+.dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.dots i{width:8px;height:8px;border-radius:50%}.dots i.ev{border-radius:2px;outline:2px solid var(--ink)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.wd{background:var(--bg);border-radius:14px;padding:8px;cursor:pointer;border:2px solid transparent}.wd.sel{border-color:var(--accent)}
+.wd small{display:block;margin-top:4px;padding:3px 6px;border-radius:8px;color:var(--chipink)}
+.wd small.dn{opacity:.5;text-decoration:line-through}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 11px;width:100%}
+label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 4px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#modal{position:fixed;inset:0;background:rgba(40,30,70,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}.box{background:var(--card);border-radius:22px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw span{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent}.sw span.on{border-color:var(--ink)}
+.welcome{max-width:440px;margin:12vh auto;text-align:center}.welcome .card{padding:28px}
+.big{font-size:3rem}
+.badge{font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:99px;color:var(--chipink)}
+.link{color:var(--mute);cursor:pointer;text-decoration:underline;font-size:.85rem}
+@media(max-width:520px){.cell{min-height:50px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"></div>
+<script>
+const COL=['#cdb4f6','#ffc8dd','#bde0fe','#b5ead7','#ffe5b4','#ffd6a5','#c7ceea','#f8c8dc'];
+const SUG=['Maths','Science','English','History','Languages','Coding'];
+const KINDS=['Lesson','Reading','Practice','Review'];
+const ETYPES={Exam:'#ffc8dd',Assignment:'#bde0fe',Holiday:'#b5ead7',Personal:'#ffe5b4'};
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const U=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const pd=s=>new Date(s+'T00:00');
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const tm=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const ft=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const fd=s=>pd(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+let S;try{S=JSON.parse(localStorage.getItem('studymate'))}catch(e){}
+S=S||{name:'',subjects:[],events:[],sessions:[]};
+const save=()=>{try{localStorage.setItem('studymate',JSON.stringify(S))}catch(e){}};
+let tab='home',pv='week',sel=today(),mo=new Date();
+const sub=id=>S.subjects.find(s=>s.id===id);
+const chip=id=>{const s=sub(id);return s?`<span class="chip" style="background:${s.color}">${esc(s.name)}</span>`:''};
+const sorted=a=>[...a].sort((x,y)=>(x.date+(x.start||'')).localeCompare(y.date+(y.start||'')));
+const dur=s=>tm(s.end)-tm(s.start);
+
+function scores(){
+  const t=today();
+  const r=S.subjects.map(s=>{
+    let urg=0,next=null;
+    S.events.filter(e=>e.subj===s.id&&!e.done&&e.date>=t).forEach(e=>{
+      const d=diff(t,e.date);urg+=(e.type==='Exam'?1.5:1)*Math.max(0,1-d/30)*10;
+      if(!next||d<next.d)next={d,type:e.type}});
+    return{s,next,score:s.diff*2+(6-s.conf)*2+urg+1}});
+  const tot=r.reduce((a,b)=>a+b.score,0)||1;
+  r.forEach(x=>x.share=x.score/tot);
+  return r.sort((a,b)=>b.score-a.score);
+}
+
+function modal(title,body,onSave){
+  const m=document.getElementById('modal');
+  m.innerHTML=`<div class="box"><h3>${title}</h3>${body}<div class="row"><button class="ghost" id="mc">Cancel</button><button id="ms">Save</button></div></div>`;
+  m.classList.add('on');
+  document.getElementById('mc').onclick=closeM;
+  document.getElementById('ms').onclick=()=>{if(onSave()!==false)closeM()};
+}
+const closeM=()=>document.getElementById('modal').classList.remove('on');
+const val=id=>document.getElementById(id).value;
+const subOpts=(cur,none)=>(none?`<option value="">${none}</option>`:'')+S.subjects.map(s=>`<option value="${s.id}" ${s.id===cur?'selected':''}>${esc(s.name)}</option>`).join('');
+const done=()=>{save();render()};
+
+/* ---------- actions ---------- */
+function setName(){
+  modal('What should I call you?',`<input id="n" value="${esc(S.name)}" placeholder="Your name">`,()=>{const v=val('n').trim();if(!v)return false;S.name=v;done()});
+}
+function welcome(){
+  document.getElementById('app').innerHTML=`<div class="welcome"><div class="card"><div class="big">📚</div><h1 style="margin:6px 0">Study<span style="color:var(--accent)">Mate</span></h1><p style="color:var(--mute)">Your bestfriend for studying. First, what’s your name?</p><input id="wn" placeholder="Your name" style="text-align:center;margin:10px 0" onkeydown="if(event.key==='Enter')start()"><button class="pri" style="width:100%" onclick="start()">Let’s get started ✨</button></div></div>`;
+}
+function start(){const v=document.getElementById('wn').value.trim();if(!v){document.getElementById('wn').focus();return}S.name=v;tab='subjects';done()}
+let pick=COL[0];
+function subjectModal(id){
+  const s=sub(id)||{name:'',color:COL[S.subjects.length%COL.length],diff:3,conf:3};pick=s.color;
+  modal(id?'Edit subject':'Add a subject',`<label>Subject name</label><input id="sn" value="${esc(s.name)}" placeholder="e.g. Organic Chemistry">
+  <label>Colour</label><div class="sw">${COL.map(c=>`<span style="background:${c}" class="${c===s.color?'on':''}" onclick="pick='${c}';document.querySelectorAll('.sw span').forEach(x=>x.classList.toggle('on',x===this))"></span>`).join('')}</div>
+  <label>How hard is it? <span id="dv">${s.diff}</span>/5</label><input type="range" id="sd" min="1" max="5" value="${s.diff}" oninput="dv.textContent=this.value">
+  <label>How confident do you feel? <span id="cv">${s.conf}</span>/5</label><input type="range" id="sc" min="1" max="5" value="${s.conf}" oninput="cv.textContent=this.value">`,
+  ()=>{const n=val('sn').trim();if(!n)return false;const o={name:n,color:pick,diff:+val('sd'),conf:+val('sc')};
+    if(id)Object.assign(sub(id),o);else S.subjects.push({id:U(),...o});done()});
+}
+function quickSub(n){if(S.subjects.some(s=>s.name===n))return;S.subjects.push({id:U(),name:n,color:COL[S.subjects.length%COL.length],diff:3,conf:3});done()}
+function delSub(id){if(!confirm('Delete this subject and its sessions?'))return;S.subjects=S.subjects.filter(s=>s.id!==id);S.sessions=S.sessions.filter(x=>x.subj!==id);S.events.forEach(e=>{if(e.subj===id)e.subj=''});done()}
+function sessModal(){
+  if(!S.subjects.length){tab='subjects';render();return}
+  modal('Block study time',`<label>Subject</label><select id="ss">${subOpts()}</select>
+  <label>Type</label><select id="sk">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select>
+  <label>Date</label><input type="date" id="sdt" value="${sel}">
+  <div class="two"><div><label>Start</label><input type="time" id="st" value="17:00"></div><div><label>End</label><input type="time" id="se" value="18:00"></div></div>
+  <label>Repeat</label><select id="sr"><option value="0">Just once</option><option value="d">Daily for 7 days</option><option value="w">Weekly for 4 weeks</option></select>`,
+  ()=>{if(tm(val('se'))<=tm(val('st'))){alert('End time must be after start time.');return false}
+    const rep=val('sr'),n=rep==='d'?7:rep==='w'?4:1,step=rep==='w'?7:1;
+    for(let i=0;i<n;i++)S.sessions.push({id:U(),subj:val('ss'),kind:val('sk'),date:addD(val('sdt'),i*step),start:val('st'),end:val('se'),done:false});done()});
+}
+function autoModal(){
+  if(!S.subjects.length){tab='subjects';render();return}
+  modal('✨ Auto-plan my week',`<p style="color:var(--mute);margin:0">Harder subjects, weaker areas and nearer deadlines get more blocks. Each block is 50 minutes with a 10-minute break.</p>
+  <div class="two"><div><label>Days</label><input type="number" id="ad" value="7" min="1" max="14"></div><div><label>Blocks per day</label><input type="number" id="ab" value="3" min="1" max="8"></div></div>
+  <label>Start time each day</label><input type="time" id="at" value="17:00">`,
+  ()=>{const days=+val('ad')||7,bl=+val('ab')||3,sc=scores(),cnt={};let total=0;
+    for(let i=0;i<days;i++){const d=addD(today(),i);
+      let t=Math.max(tm(val('at')),...S.sessions.filter(x=>x.date===d).map(x=>tm(x.end)+10));
+      for(let k=0;k<bl&&t+50<=1430;k++){total++;
+        const p=sc.reduce((a,b)=>(b.share*total-(cnt[b.s.id]||0))>(a.share*total-(cnt[a.s.id]||0))?b:a);
+        const c=cnt[p.s.id]=(cnt[p.s.id]||0)+1;
+        const kind=p.next&&p.next.type==='Exam'&&p.next.d<=7?'Review':KINDS[(c-1)%4];
+        S.sessions.push({id:U(),subj:p.s.id,kind,date:d,start:ft(t),end:ft(t+50),done:false});t+=60}}
+    tab='planner';done()});
+}
+function evModal(id){
+  const e=S.events.find(x=>x.id===id)||{title:'',type:'Exam',date:addD(today(),7),subj:''};
+  modal(id?'Edit deadline':'Add a deadline / event',`<label>Title</label><input id="et" value="${esc(e.title)}" placeholder="e.g. Chemistry midterm">
+  <label>Type</label><select id="ey">${Object.keys(ETYPES).map(k=>`<option ${k===e.type?'selected':''}>${k}</option>`).join('')}</select>
+  <label>Date</label><input type="date" id="ed" value="${e.date}">
+  <label>Subject (optional)</label><select id="es">${subOpts(e.subj,'None')}</select>`,
+  ()=>{const t=val('et').trim();if(!t||!val('ed'))return false;
+    const o={title:t,type:val('ey'),date:val('ed'),subj:val('es')};
+    if(id)Object.assign(S.events.find(x=>x.id===id),o);else S.events.push({id:U(),done:false,...o});done()});
+}
+const tog=id=>{const s=S.sessions.find(x=>x.id===id);s.done=!s.done;done()};
+const delS=id=>{S.sessions=S.sessions.filter(x=>x.id!==id);done()};
+const togE=id=>{const e=S.events.find(x=>x.id===id);e.done=!e.done;done()};
+const delE=id=>{S.events=S.events.filter(x=>x.id!==id);done()};
+function resetAll(){if(confirm('Erase all your data and start over?')){S={name:'',subjects:[],events:[],sessions:[]};done()}}
+
+/* ---------- views ---------- */
+const sessRow=s=>`<div class="item ${s.done?'done':''}"><input type="checkbox" ${s.done?'checked':''} onchange="tog('${s.id}')"><div class="grow"><b>${s.start}–${s.end}</b><small>${esc(s.kind)}</small></div>${chip(s.subj)}<button class="x" title="Remove" onclick="delS('${s.id}')">✕</button></div>`;
+const dayList=d=>{const l=sorted(S.sessions.filter(s=>s.date===d));const ev=S.events.filter(e=>e.date===d);
+  return ev.map(e=>`<div class="item"><span class="badge" style="background:${ETYPES[e.type]}">${e.type}</span><div class="grow"><b>${esc(e.title)}</b></div></div>`).join('')+(l.length?l.map(sessRow).join(''):'<div class="empty">No study blocks this day yet.</div>')};
+const when=d=>d<0?`${-d}d overdue`:d===0?'Today':d===1?'Tomorrow':`in ${d} days`;
+
+function home(){
+  const t=today(),ws=addD(t,-((pd(t).getDay()+6)%7)),we=addD(ws,6);
+  const wk=S.sessions.filter(s=>s.date>=ws&&s.date<=we),wd=wk.filter(s=>s.done);
+  const pct=wk.length?Math.round(wd.length/wk.length*100):0;
+  const hrs=(wd.reduce((a,s)=>a+dur(s),0)/60).toFixed(1);
+  const up=sorted(S.events.filter(e=>!e.done&&e.date>=t&&e.type!=='Holiday')),nx=up[0];
+  const td=S.sessions.filter(s=>s.date===t),tdd=td.filter(s=>s.done).length;
+  const sc=scores();
+  return `<div class="stats">
+   <div class="stat" style="background:${COL[0]}"><b>${tdd}/${td.length}</b><small>Today’s sessions done</small></div>
+   <div class="stat" style="background:${COL[3]}"><b>${pct}%</b><small>Weekly progress</small></div>
+   <div class="stat" style="background:${COL[2]}"><b>${hrs}h</b><small>Studied this week</small></div>
+   <div class="stat" style="background:${COL[1]}"><b>${nx?when(diff(t,nx.date)):'—'}</b><small>${nx?esc(nx.title):'No deadlines ahead'}</small></div></div>
+  <div class="grid"><div class="card"><div class="bar"><h2>Today</h2><span class="sp"></span><button class="pri" onclick="sel=today();sessModal()">+ Block time</button></div>${dayList(t)}</div>
+  <div class="card"><h2>🎯 Where to focus</h2>${sc.length?sc.map(x=>`<div style="margin-bottom:12px"><div class="bar" style="margin:0">${chip(x.s.id)}<span class="sp"></span><small style="color:var(--mute)">${x.s.diff>=4?'Hard · ':''}${x.s.conf<=2?'Needs work · ':''}${x.next?x.next.type+' '+when(x.next.d):''}</small><b>${Math.round(x.share*100)}%</b></div><div class="pbar"><i style="width:${Math.round(x.share*100)}%;background:${x.s.color}"></i></div></div>`).join(''):'<div class="empty">Add subjects to see your priorities.</div>'}
+  <small style="color:var(--mute)">Suggested share of your study time, based on difficulty, confidence and deadlines.</small></div></div>
+  <div class="card"><h2>⏰ Coming up</h2>${up.length?up.slice(0,4).map(e=>`<div class="item"><span class="badge" style="background:${ETYPES[e.type]}">${e.type}</span><div class="grow"><b>${esc(e.title)}</b><small>${fd(e.date)}</small></div>${chip(e.subj)}<b>${when(diff(t,e.date))}</b></div>`).join(''):'<div class="empty">No upcoming exams or assignments 🎉</div>'}</div>`;
+}
+
+function planner(){
+  const nav=pv==='month'?`<button class="ghost" onclick="mo.setMonth(mo.getMonth()-1);render()">‹</button><b>${MN[mo.getMonth()]} ${mo.getFullYear()}</b><button class="ghost" onclick="mo.setMonth(mo.getMonth()+1);render()">›</button>`
+   :`<button class="ghost" onclick="sel=addD(sel,${pv==='week'?-7:-1});render()">‹</button><b>${pv==='week'?'Week of '+fd(addD(sel,-((pd(sel).getDay()+6)%7))):fd(sel)}</b><button class="ghost" onclick="sel=addD(sel,${pv==='week'?7:1});render()">›</button>`;
+  let body='';
+  if(pv==='day')body=dayList(sel);
+  if(pv==='week'){const ws=addD(sel,-((pd(sel).getDay()+6)%7));
+    body='<div class="week">'+[...Array(7)].map((_,i)=>{const d=addD(ws,i);
+      return `<div class="wd ${d===sel?'sel':''}" onclick="sel='${d}';render()"><b>${fd(d)}</b>${S.events.filter(e=>e.date===d).map(e=>`<small style="background:${ETYPES[e.type]}">⚑ ${esc(e.title)}</small>`).join('')}${sorted(S.sessions.filter(s=>s.date===d)).map(s=>`<small class="${s.done?'dn':''}" style="background:${sub(s.subj)?.color||'#ddd'}">${s.start} ${esc(sub(s.subj)?.name||'')}</small>`).join('')}</div>`}).join('')+'</div>'+`<h2 style="margin-top:16px">${fd(sel)}</h2>`+dayList(sel);}
+  if(pv==='month'){const y=mo.getFullYear(),m=mo.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,start=addD(iso(first),-off);
+    body='<div class="cal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="h">${d}</div>`).join('')+[...Array(42)].map((_,i)=>{const d=addD(start,i),inM=pd(d).getMonth()===m;
+      return `<div class="cell ${d===sel?'sel':''} ${d===today()?'td':''} ${inM?'':'o'}" onclick="sel='${d}';render()">${pd(d).getDate()}<div class="dots">${S.events.filter(e=>e.date===d).map(()=>'<i class="ev" style="background:var(--accent2)"></i>').join('')}${S.sessions.filter(s=>s.date===d).slice(0,6).map(s=>`<i style="background:${sub(s.subj)?.color||'#ddd'};opacity:${s.done?.4:1}"></i>`).join('')}</div></div>`}).join('')+'</div>'+`<h2 style="margin-top:16px">${fd(sel)}</h2>`+dayList(sel);}
+  return `<div class="card"><div class="bar"><div class="seg">${['day','week','month'].map(v=>`<button class="${pv===v?'on':''}" onclick="pv='${v}';render()">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div><span class="sp"></span><button class="ghost" onclick="sel=today();mo=new Date();render()">Today</button><button class="ghost" onclick="autoModal()">✨ Auto-plan</button><button class="pri" onclick="sessModal()">+ Block time</button></div>
+  <div class="bar" style="justify-content:center">${nav}</div>${body}</div>`;
+}
+
+function deadlines(){
+  const t=today(),act=sorted(S.events.filter(e=>!e.done)),dn=sorted(S.events.filter(e=>e.done));
+  const row=e=>{const d=diff(t,e.date);return `<div class="item ${e.done?'done':''}"><input type="checkbox" ${e.done?'checked':''} onchange="togE('${e.id}')"><div class="grow"><b>${esc(e.title)}</b><small>${fd(e.date)}</small></div>${chip(e.subj)}<span class="badge" style="background:${ETYPES[e.type]}">${e.type}</span>${e.done?'':`<b style="color:${d<0?'#e0607e':d<=3?'#d98a2b':'var(--ink)'}">${when(d)}</b>`}<button class="x" onclick="evModal('${e.id}')">✎</button><button class="x" onclick="delE('${e.id}')">✕</button></div>`};
+  return `<div class="card"><div class="bar"><h2>Deadline tracker</h2><span class="sp"></span><button class="pri" onclick="evModal()">+ Add deadline</button></div>
+  ${act.length?act.map(row).join(''):'<div class="empty">Nothing here yet. Add your exams, assignments, holidays and commitments.</div>'}</div>
+  ${dn.length?`<div class="card"><h2>✅ Completed</h2>${dn.map(row).join('')}</div>`:''}`;
+}
+
+function subjects(){
+  const sc=scores();
+  const rows=S.subjects.map(s=>{const x=sc.find(y=>y.s.id===s.id),ss=S.sessions.filter(a=>a.subj===s.id),d=ss.filter(a=>a.done),p=ss.length?Math.round(d.length/ss.length*100):0;
+    return `<div class="card" style="margin:0;border-top:6px solid ${s.color}"><div class="bar" style="margin:0"><h3 style="margin:0">${esc(s.name)}</h3><span class="sp"></span><button class="x" onclick="subjectModal('${s.id}')">✎</button><button class="x" onclick="delSub('${s.id}')">✕</button></div>
+    <small style="color:var(--mute)">Difficulty ${s.diff}/5 · Confidence ${s.conf}/5 · Priority ${Math.round(x.share*100)}%</small>
+    <div class="pbar"><i style="width:${p}%;background:${s.color}"></i></div><small style="color:var(--mute)">${d.length}/${ss.length} sessions done · ${(d.reduce((a,b)=>a+dur(b),0)/60).toFixed(1)}h studied</small></div>`}).join('');
+  return `<div class="card"><div class="bar"><h2>My subjects</h2><span class="sp"></span><button class="pri" onclick="subjectModal()">+ Add subject</button></div>
+  <div style="color:var(--mute);margin-bottom:8px">Quick add:</div><div class="bar">${SUG.filter(n=>!S.subjects.some(s=>s.name===n)).map(n=>`<button class="ghost" onclick="quickSub('${n}')">+ ${n}</button>`).join('')||'<small style="color:var(--mute)">All suggestions added.</small>'}</div></div>
+  ${rows?`<div class="grid">${rows}</div>`:'<div class="card empty">Add your first subject to start planning 🌱</div>'}`;
+}
+
+function render(){
+  if(!S.name){welcome();return}
+  const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const tabs=[['home','🏠 Home'],['planner','🗓️ Planner'],['deadlines','⏰ Deadlines'],['subjects','🎨 Subjects']];
+  document.getElementById('app').innerHTML=`<header><div class="logo">📚 Study<span>Mate</span></div><div class="hello" onclick="setName()" title="Change name">${g}, <b>${esc(S.name)}</b> 👋</div></header>
+  <nav>${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('')}</nav>
+  ${tab==='home'?home():tab==='planner'?planner():tab==='deadlines'?deadlines():subjects()}
+  <p style="text-align:center"><span class="link" onclick="resetAll()">Reset all data</span></p>`;
+}
+render();
+</script>
+</body>
+</html>
